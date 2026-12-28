@@ -1,0 +1,90 @@
+{
+  "package": "clawhunt-play-trajectory",
+  "package_version": "0.3.0",
+  "tag": "v0.3",
+  "order": "16703",
+  "order_title": "[客户代发] B3 游玩轨迹·商业化上线项目·中等·#07691",
+  "verified_on": "2026-12-28",
+  "environment": {
+    "os": "Microsoft Windows 11 专业版",
+    "node": "v24.22.3",
+    "python": "3.12.14",
+    "git": "2.56.0.windows.2",
+    "generator_dependencies": "Node.js standard library only",
+    "verifier_dependencies": "Python standard library only"
+  },
+  "engine": {
+    "repo": "https://github.com/shenglihalisen/clawhunt-game-lost-and-found",
+    "tag": "v0.3",
+    "commit": "a60f998b48a6018ad12c244c026cd3c858eb361c",
+    "source_file": "src/game.js",
+    "source_sha256": "5e7825ada17101784e4fb1b398c0f25b5d358f44779ae04653936a0f9199a80f"
+  },
+  "trajectory": {
+    "seed": 20261227,
+    "fps": 60,
+    "decision_interval_frames": 10,
+    "rows": 22,
+    "frames_simulated": 220,
+    "table_frames": 600,
+    "items_handled": 10,
+    "final_score": 1155,
+    "final_sat": 90,
+    "final_phase": "done",
+    "wrong_actions": 2,
+    "outcomes": {
+      "sort_ok": 10,
+      "sort_wrong": 2,
+      "return_ok": 10
+    },
+    "three_elements_aligned": true,
+    "frame_rows": {
+      "action": 22,
+      "in_round_hold": 189,
+      "settled_tail": 389,
+      "total": 600
+    },
+    "scenes": ["S02_SORT", "S03_MATCH"],
+    "table_scenes": ["S02_SORT", "S03_MATCH", "S04_SETTLE"]
+  },
+  "outputs_sha256": {
+    "solution/trajectory.jsonl": "0c316368bae60d1375a6a548b7700765aa335b454189b5c71a9e41f6b2d08bfe",
+    "solution/trajectory-frames.csv": "e616749be7236e201fc0bb6ac471a3d25554ea65229247393daaa6d18d7acf5d",
+    "solution/trajectory-summary.json": "9ec3acd989227138a052eae22e35ff7becd3324c8cb906fd579a835e0573cdaa",
+    "tools/record_trajectory.js": "a6b9f578c664d684b4db793f1eebda9292e358aa70f0daa4aa99698d1950366f",
+    "tools/check_trajectory.py": "66fcb9e017c9901f9c894df1023596874049b2d0773b50f6af1fd14134311f93"
+  },
+  "checks": {
+    "generator_from_clean_clone_exit_code": 0,
+    "two_independent_runs_byte_identical_all_three_outputs": true,
+    "regenerated_outputs_match_committed_files": true,
+    "git_diff_exit_code": 0,
+    "independent_verifier": {
+      "command": "python tools/check_trajectory.py --game game",
+      "checks_passed": 15,
+      "checks_total": 15,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "game_static_verify": {
+      "command": "python game/tools/verify.py",
+      "passed": true,
+      "errors": [],
+      "exit_code": 0
+    },
+    "sha256sum_check": "all covered files OK"
+  },
+  "method": {
+    "clone": "git clone https://github.com/shenglihalisen/clawhunt-play-trajectory.git && git checkout v0.3",
+    "engine": "git clone https://github.com/shenglihalisen/clawhunt-game-lost-and-found.git game && git -C game checkout v0.3",
+    "generate": "node tools/record_trajectory.js solution/trajectory game",
+    "verify": "python tools/check_trajectory.py --game game",
+    "checksums": "sha256sum -c CHECKSUMS.sha256"
+  },
+  "raw_log": "verification-record.md",
+  "boundaries": [
+    "Structured logical frames derived from the real engine state; not video or pixel screenshots.",
+    "state_key is a deterministic logical state key, not a canvas pixel hash.",
+    "The game engine lives in its own public repository, pinned by tag + commit + source SHA-256."
+  ]
+}
